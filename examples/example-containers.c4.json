@@ -1,0 +1,224 @@
+{
+  "kind": "container",
+  "title": "Container diagram for Bookshop",
+  "subtitle": "Fictional example modelled on the book's Figures 4-1 to 4-6: the applications and data stores inside the Bookshop, with the same people and outside systems as the System Context diagram. Where each one runs is on the Deployment diagram. Dashed boxes are planned, not live.",
+  "glossary": {
+    "OTP": "One-time password: a short code sent by text message to prove you own a phone number"
+  },
+  "elements": [
+    {
+      "id": "customer",
+      "type": "person",
+      "name": "Customer",
+      "pos": [
+        0,
+        0.5
+      ],
+      "description": "Browses and buys books online."
+    },
+    {
+      "id": "staff",
+      "type": "person",
+      "name": "Shop staff",
+      "pos": [
+        0,
+        1.5
+      ],
+      "description": "Manages stock, prices and refunds."
+    },
+    {
+      "id": "static",
+      "type": "container",
+      "shape": "folder",
+      "name": "Static content",
+      "technology": "Directory",
+      "pos": [
+        1.1,
+        -0.2
+      ],
+      "description": "The built HTML, JavaScript and CSS files of the web app."
+    },
+    {
+      "id": "ui",
+      "type": "container",
+      "shape": "browser",
+      "name": "Web app",
+      "technology": "JavaScript and React",
+      "pos": [
+        1.1,
+        1
+      ],
+      "description": "Shop pages customers browse and buy from, and the staff pages for stock and refunds."
+    },
+    {
+      "id": "api",
+      "type": "container",
+      "shape": "server",
+      "name": "Shop API",
+      "technology": "Python and FastAPI",
+      "pos": [
+        2.2,
+        1
+      ],
+      "description": "Catalogue, basket, orders and payments logic, behind a JSON API."
+    },
+    {
+      "id": "receipts",
+      "type": "container",
+      "shape": "bucket",
+      "name": "Receipt store",
+      "technology": "Cloud Storage bucket",
+      "pos": [
+        3.3,
+        0.45
+      ],
+      "description": "PDF receipts for every order."
+    },
+    {
+      "id": "db",
+      "type": "container",
+      "shape": "database",
+      "name": "Shop database",
+      "technology": "PostgreSQL database schema",
+      "pos": [
+        3.3,
+        1.55
+      ],
+      "description": "Books, customers, orders and staff accounts."
+    },
+    {
+      "id": "bookshop",
+      "type": "boundary",
+      "name": "Bookshop",
+      "contains": [
+        "static",
+        "ui",
+        "api",
+        "receipts",
+        "db"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "type": "system",
+      "external": true,
+      "name": "Warehouse System",
+      "pos": [
+        1.5,
+        3.0
+      ],
+      "description": "Picks and packs orders. Another team's system: we only know its address."
+    },
+    {
+      "id": "payments",
+      "type": "system",
+      "external": true,
+      "name": "Payment provider",
+      "pos": [
+        2.1,
+        3.0
+      ],
+      "description": "Takes card payments and reports the result back."
+    },
+    {
+      "id": "courier",
+      "type": "system",
+      "external": true,
+      "name": "Courier",
+      "pos": [
+        2.7,
+        3.0
+      ],
+      "description": "Collects and delivers parcels; provides tracking numbers."
+    },
+    {
+      "id": "sms",
+      "type": "system",
+      "external": true,
+      "status": "planned",
+      "name": "SMS provider",
+      "pos": [
+        3.3,
+        3.0
+      ],
+      "description": "Would send sign-in codes (OTP) by text message."
+    }
+  ],
+  "relationships": [
+    {
+      "from": "customer",
+      "to": "static",
+      "label": "Loads the web app from",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "customer",
+      "to": "ui",
+      "label": "Browses and buys books using"
+    },
+    {
+      "from": "staff",
+      "to": "ui",
+      "label": "Updates stock and handles refunds using"
+    },
+    {
+      "from": "static",
+      "to": "ui",
+      "label": "Delivers the app to",
+      "technology": "HTTPS",
+      "label_dy": -16
+    },
+    {
+      "from": "ui",
+      "to": "api",
+      "label": "Makes API requests to",
+      "technology": "JSON/HTTPS"
+    },
+    {
+      "from": "api",
+      "to": "receipts",
+      "label": "Stores and reads receipts in",
+      "technology": "Cloud Storage API/HTTPS"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "Reads from and writes to",
+      "technology": "SQL/TLS"
+    },
+    {
+      "from": "api",
+      "to": "warehouse",
+      "label": "Sends packing orders to",
+      "technology": "JSON/HTTPS",
+      "label_at": "target",
+      "mid": 0.2
+    },
+    {
+      "from": "api",
+      "to": "payments",
+      "label": "Charges cards via",
+      "technology": "JSON/HTTPS + webhooks",
+      "label_at": "target",
+      "mid": 0.2
+    },
+    {
+      "from": "api",
+      "to": "courier",
+      "label": "Books deliveries and reads tracking from",
+      "technology": "JSON/HTTPS",
+      "label_at": "target",
+      "mid": 0.2
+    },
+    {
+      "from": "api",
+      "to": "sms",
+      "label": "Texts sign-in codes via",
+      "technology": "JSON/HTTPS",
+      "status": "planned",
+      "label_at": "middle",
+      "mid": 0.8,
+      "label_dy": 75
+    }
+  ]
+}

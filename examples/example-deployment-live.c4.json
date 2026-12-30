@@ -1,0 +1,290 @@
+{
+  "kind": "deployment",
+  "environment": "Live",
+  "title": "Deployment diagram for Bookshop — Live",
+  "subtitle": "Fictional example modelled on the book's Figure 8-9: where each Bookshop container runs in the live environment. Not shown: the container image registry and the build pipeline.",
+  "glossary": {
+    "DNS": "Domain Name System: turns a web address like shop.example.com into the address of a server",
+    "CNAME": "A DNS record that says 'this name is an alias for that other name'",
+    "LTS": "Long-term support: an operating-system version that gets security fixes for years"
+  },
+  "elements": [
+    {
+      "id": "ui",
+      "type": "container",
+      "shape": "browser",
+      "name": "Web app",
+      "technology": "JavaScript and React",
+      "pos": [
+        0,
+        1.2
+      ],
+      "description": "Shop pages customers browse and buy from."
+    },
+    {
+      "id": "browser",
+      "type": "node",
+      "name": "Web browser",
+      "technology": "Chrome, Firefox, Safari or Edge",
+      "contains": [
+        "ui"
+      ]
+    },
+    {
+      "id": "computer",
+      "type": "node",
+      "name": "Customer's device",
+      "technology": "Windows, macOS, iOS or Android",
+      "contains": [
+        "browser"
+      ]
+    },
+    {
+      "id": "dns_shop",
+      "type": "infra",
+      "name": "shop.example.com",
+      "technology": "DNS CNAME",
+      "pos": [
+        1.5,
+        0.1
+      ],
+      "description": "The address customers type."
+    },
+    {
+      "id": "dns_api",
+      "type": "infra",
+      "name": "api.example.com",
+      "technology": "DNS CNAME",
+      "pos": [
+        1.5,
+        1.2
+      ],
+      "description": "The address the web app calls."
+    },
+    {
+      "id": "dns",
+      "type": "node",
+      "name": "DNS service",
+      "technology": "Cloudflare DNS",
+      "contains": [
+        "dns_shop",
+        "dns_api"
+      ]
+    },
+    {
+      "id": "g_cf",
+      "type": "boundary",
+      "boundary": "group",
+      "name": "Cloudflare",
+      "contains": [
+        "dns"
+      ]
+    },
+    {
+      "id": "static",
+      "type": "container",
+      "shape": "folder",
+      "name": "Static content",
+      "technology": "Directory",
+      "pos": [
+        3.05,
+        0.1
+      ],
+      "description": "The built HTML, JavaScript and CSS files of the web app."
+    },
+    {
+      "id": "static_node",
+      "type": "node",
+      "name": "Static content store",
+      "technology": "Cloud Storage bucket",
+      "contains": [
+        "static"
+      ]
+    },
+    {
+      "id": "lb",
+      "type": "infra",
+      "name": "Load balancer",
+      "technology": "HTTPS load balancer",
+      "pos": [
+        3.05,
+        1.2
+      ],
+      "description": "Spreads API traffic across the API instances."
+    },
+    {
+      "id": "api",
+      "type": "container",
+      "name": "Shop API",
+      "technology": "Python and FastAPI",
+      "pos": [
+        4.45,
+        1.2
+      ],
+      "description": "Catalogue, basket, orders and payments logic."
+    },
+    {
+      "id": "run",
+      "type": "node",
+      "name": "API service",
+      "technology": "Google Cloud Run",
+      "instances": "1..5",
+      "contains": [
+        "api"
+      ]
+    },
+    {
+      "id": "receipts",
+      "type": "container",
+      "shape": "bucket",
+      "name": "Receipt store",
+      "technology": "Cloud Storage bucket",
+      "pos": [
+        4.45,
+        0.1
+      ],
+      "description": "PDF receipts for every order."
+    },
+    {
+      "id": "objstore",
+      "type": "node",
+      "name": "Object storage",
+      "technology": "Google Cloud Storage",
+      "contains": [
+        "receipts"
+      ]
+    },
+    {
+      "id": "db",
+      "type": "container",
+      "shape": "database",
+      "name": "Shop database",
+      "technology": "PostgreSQL schema",
+      "pos": [
+        5.85,
+        1.2
+      ],
+      "description": "Books, customers and orders."
+    },
+    {
+      "id": "sql",
+      "type": "node",
+      "name": "Database server",
+      "technology": "Cloud SQL for PostgreSQL 16",
+      "contains": [
+        "db"
+      ]
+    },
+    {
+      "id": "region",
+      "type": "node",
+      "name": "europe-west1",
+      "technology": "Google Cloud region",
+      "contains": [
+        "static_node",
+        "lb",
+        "run",
+        "objstore",
+        "sql"
+      ]
+    },
+    {
+      "id": "g_gcp",
+      "type": "boundary",
+      "boundary": "group",
+      "name": "Google Cloud",
+      "contains": [
+        "region"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "type": "system",
+      "external": true,
+      "name": "Warehouse System",
+      "pos": [
+        4.45,
+        2.6
+      ],
+      "description": "Picks and packs orders. Another team's system: we only know its address."
+    },
+    {
+      "id": "wh_server",
+      "type": "node",
+      "name": "warehouse-01",
+      "technology": "Ubuntu 24.04 LTS",
+      "contains": [
+        "warehouse"
+      ]
+    },
+    {
+      "id": "g_shop",
+      "type": "boundary",
+      "boundary": "group",
+      "name": "Bookshop Ltd (own premises)",
+      "contains": [
+        "wh_server"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "static",
+      "to": "ui",
+      "label": "Delivers the app's files to",
+      "technology": "HTTPS",
+      "via": [
+        [
+          3.05,
+          -0.62
+        ],
+        [
+          0,
+          -0.62
+        ]
+      ]
+    },
+    {
+      "from": "ui",
+      "to": "dns_api",
+      "label": "Makes API requests to",
+      "technology": "JSON/HTTPS",
+      "label_dy": 48
+    },
+    {
+      "from": "dns_shop",
+      "to": "static_node",
+      "label": "Is an alias for"
+    },
+    {
+      "from": "dns_api",
+      "to": "lb",
+      "label": "Is an alias for"
+    },
+    {
+      "from": "lb",
+      "to": "api",
+      "label": "Forwards API requests to",
+      "technology": "JSON/HTTPS"
+    },
+    {
+      "from": "api",
+      "to": "receipts",
+      "label": "Stores and reads receipts in",
+      "technology": "Cloud Storage API/HTTPS"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "Reads from and writes to",
+      "technology": "SQL/TLS"
+    },
+    {
+      "from": "api",
+      "to": "warehouse",
+      "label": "Sends packing orders to",
+      "technology": "JSON/HTTPS",
+      "private": true
+    }
+  ]
+}

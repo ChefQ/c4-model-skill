@@ -1,0 +1,125 @@
+{
+  "kind": "context",
+  "title": "System Context diagram for Bookshop",
+  "subtitle": "Fictional example. Who uses the Bookshop and what outside systems it depends on. Dashed boxes are planned, not live.",
+  "glossary": {
+    "OTP": "One-time password: a short code sent by text message to prove you own a phone number"
+  },
+  "elements": [
+    {
+      "id": "customer",
+      "type": "person",
+      "name": "Customer",
+      "pos": [
+        0,
+        0.5
+      ],
+      "description": "Browses and buys books online."
+    },
+    {
+      "id": "staff",
+      "type": "person",
+      "name": "Shop staff",
+      "pos": [
+        0,
+        1.5
+      ],
+      "description": "Manages stock, prices and refunds."
+    },
+    {
+      "id": "bookshop",
+      "type": "system",
+      "name": "Bookshop",
+      "pos": [
+        1.35,
+        1
+      ],
+      "w": 480,
+      "description": "Lets customers find and buy books, and staff run the catalogue and orders."
+    },
+    {
+      "id": "payments",
+      "type": "system",
+      "external": true,
+      "name": "Payment provider",
+      "pos": [
+        2.75,
+        0
+      ],
+      "description": "Takes card payments and reports the result back."
+    },
+    {
+      "id": "courier",
+      "type": "system",
+      "external": true,
+      "name": "Courier",
+      "pos": [
+        2.75,
+        1
+      ],
+      "description": "Collects and delivers parcels; provides tracking numbers."
+    },
+    {
+      "id": "sms",
+      "type": "system",
+      "external": true,
+      "status": "planned",
+      "name": "SMS provider",
+      "pos": [
+        2.75,
+        2
+      ],
+      "description": "Would send sign-in codes (OTP) by text message."
+    },
+    {
+      "id": "warehouse",
+      "type": "system",
+      "external": true,
+      "name": "Warehouse System",
+      "pos": [
+        1.35,
+        2.65
+      ],
+      "description": "Picks and packs orders. Another team's system: we only know its address."
+    }
+  ],
+  "relationships": [
+    {
+      "from": "customer",
+      "to": "bookshop",
+      "label": "Searches for and orders books using",
+      "technology": "HTTPS, web browser"
+    },
+    {
+      "from": "staff",
+      "to": "bookshop",
+      "label": "Updates stock and handles refunds in",
+      "technology": "HTTPS, web browser"
+    },
+    {
+      "from": "bookshop",
+      "to": "payments",
+      "label": "Charges cards and receives payment results from",
+      "technology": "HTTPS/JSON + webhooks"
+    },
+    {
+      "from": "bookshop",
+      "to": "courier",
+      "label": "Books deliveries and reads tracking from",
+      "technology": "HTTPS/JSON"
+    },
+    {
+      "from": "bookshop",
+      "to": "sms",
+      "label": "Asks it to text sign-in codes via",
+      "technology": "HTTPS/JSON",
+      "status": "planned"
+    },
+    {
+      "from": "bookshop",
+      "to": "warehouse",
+      "label": "Sends packing orders to",
+      "technology": "HTTPS/JSON"
+    }
+  ]
+}
