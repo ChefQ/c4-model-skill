@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 # preview renders are throwaway checks, not part of the skill
 *.png
+# C4-book screenshots: copyrighted pages, kept on the owner's machine only (repo is public)
+book/

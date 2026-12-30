@@ -213,6 +213,10 @@ When the owner sends notes, photos or screenshots from the book:
    project-specific), add a changelog line in book-notes.md, and offer to re-render affected
    diagrams in the current project.
 4. Tell the owner what changed because of their note.
+5. Screenshots belong in this skill's `book/<ChapterN>/` folder (move them there if the owner
+   dropped them elsewhere). `book/` is git-ignored and never committed: this folder is a
+   PUBLIC git repo and the pages are copyrighted. When the owner asks, commit and push the
+   rule changes only (book-notes, SKILL.md, references, renderer, examples).
 
 This folder is the single shared copy: Codex and other agents link to it rather than copy
 it (see `SETUP-OTHER-AGENTS.md`), so an improvement here reaches all of them.

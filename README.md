@@ -12,11 +12,13 @@ each with a plain-English "how to read this" walkthrough.
 - `scripts/c4_preview.py`: `.drawio.svg` → PNG to check the layout (uses Chrome if installed).
 - `templates/c4-project/`: template for a project's own layer (see below).
 - `examples/`: worked "Bookshop" examples (context, containers, deployment).
+- `book/` (not in the repo): local-only screenshots of the C4 book, one folder per chapter.
+  Git-ignored on purpose; see below.
 
 ## Install on a machine
 
 ```bash
-git clone <this repo's URL> ~/.claude/skills/c4-model
+git clone https://github.com/ChefQ/c4-model-skill.git ~/.claude/skills/c4-model
 ```
 
 That path is where Claude Code finds global skills. For Codex and Antigravity, paste the prompt
@@ -45,7 +47,12 @@ On other machines: `git -C ~/.claude/skills/c4-model pull`.
 
 Every change to the rules gets a line in the changelog at the bottom of `references/book-notes.md`.
 
-## Keep this repo private
+## About the book notes
 
-`references/book-notes.md` summarises a paid book (Simon Brown, *The C4 Model*). Don't make the
-repo public without first removing or rewriting that file.
+The C4 model was created by Simon Brown (c4model.com). `references/book-notes.md` records how
+his book *The C4 Model: Visualizing Software Architecture* changed this skill's rules. It holds
+paraphrased notes and very short quotes, not the book's text or figures; read the book itself
+for the real thing.
+
+Book screenshots used while reading go in a local `book/` folder, which `.gitignore` keeps out
+of the repo. Never commit them: the pages are copyrighted.

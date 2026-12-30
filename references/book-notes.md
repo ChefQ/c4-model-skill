@@ -4,8 +4,13 @@ The owner is reading the C4 model book and sends notes, photos and screenshots. 
 where they land, so the skill improves as the reading progresses.
 
 **Rules**
+- The owner's screenshots live in this repo's `book/` folder, one subfolder per chapter
+  (`book/Chapter8/`, `book/Chapter6-7/`, …). New chapters go there too, whichever project the
+  owner is working in. `book/` is git-ignored and must NEVER be committed: the repo is public
+  and the pages are copyrighted. It exists only on the owner's machine.
 - Record each note with its source (chapter / section / page, or "screenshot sent
-  YYYY-MM-DD"). Paraphrase; keep any verbatim quote short.
+  YYYY-MM-DD"). Paraphrase; keep any verbatim quote short (a phrase, not a passage), and
+  never reproduce a whole figure: this file is public.
 - **Book notes outrank** `c4-reference.md` (website-derived) and the defaults in `SKILL.md`.
   When a note changes how diagrams should be made, ALSO update the rule where it is applied
   (SKILL.md, c4-reference.md, spec-format.md, or `c4_render.py` itself) and add a changelog line.
@@ -14,7 +19,7 @@ where they land, so the skill improves as the reading progresses.
 
 ## Notes
 
-### Chapter 6 — Code Diagram (whole chapter, pp. 100–106, Figures 6-1 and 6-2; screenshots in `CyberLaw/design/C4-knowledge/Chapter6-7/`, sent 2026-12-29)
+### Chapter 6 — Code Diagram (whole chapter, pp. 100–106, Figures 6-1 and 6-2; screenshots in `book/Chapter6-7/`, sent 2026-12-29)
 
 **What the book says (paraphrase)**
 - *Intent:* the structure of the code in **one component**. How is it split into code-level
@@ -77,7 +82,7 @@ where they land, so the skill improves as the reading progresses.
 **Book vs our rules:** none conflict. Our collaboration-style renderer is the author's preferred
 style, so no sequence-diagram layout was added.
 
-### Chapter 4 — Container Diagram (whole chapter, Figures 4-1 to 4-7; screenshots in `CyberLaw/design/C4-knowledge/Chapter4/`, sent 2026-12-14)
+### Chapter 4 — Container Diagram (whole chapter, Figures 4-1 to 4-7; screenshots in `book/Chapter4/`, sent 2026-12-14)
 
 **What the book says (paraphrase)**
 - *Intent:* five questions. How is the system split into apps and data stores? What does each
@@ -147,7 +152,7 @@ synchronous and dashed for asynchronous calls, as the book itself suggests. Its 
 "Container view: X"; ours is "Container diagram for X". Both name the type and scope, so
 there's no conflict.
 
-### Chapter 8 — Deployment Diagram (whole chapter, Figures 8-1 to 8-10; screenshots in `CyberLaw/design/C4-knowledge/Chapter8/`, sent 2026-12-14)
+### Chapter 8 — Deployment Diagram (whole chapter, Figures 8-1 to 8-10; screenshots in `book/Chapter8/`, sent 2026-12-14)
 
 **What the book says (paraphrase)**
 - *Intent:* show how **instances** of software systems and containers are deployed onto the
@@ -246,3 +251,6 @@ for them, and our diagrams aren't printed.
 - 2026-12-29 — Chapter 6 (Code) and the first half of Chapter 7 (Dynamic) applied; see notes
   above. Renderer: code-diagram warning, dynamic >15 steps warning, cross-container components
   warning. Docs: c4-reference §2c/§2d, SKILL.md Dynamic/Code rules, spec-format.
+- 2026-12-30 — The skill became its own git repo, published at github.com/ChefQ/c4-model-skill
+  (README, .gitignore, `~` paths in the setup prompt, no project names in these notes). Book
+  screenshots moved from a project folder into `book/`, which is git-ignored (local only).
